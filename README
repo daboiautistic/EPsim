@@ -1,0 +1,60 @@
+# Entrepreneur Simulator
+
+Start with a side job, open your first business and grow into an international group. Use the city map to manage properties and the world map to compare markets and follow trade routes. Time advances when you choose.
+
+## Play
+
+Open [public/index.html](public/index.html) from a downloaded copy in a modern browser. The game includes its map data, artwork, font and simulation in one file. It runs without a server, account or network connection.
+
+## Deploy on Cloudflare Pages
+
+1. Unzip the repository archive. Commit its **contents** to a GitHub repository on `main`. At the top level you should see `public/`, `src/`, `tests/`, `build.mjs` and this README. If you use GitHub's web uploader, keep the folder structure intact.
+2. In the Cloudflare dashboard open **Workers & Pages → Create application**. Choose **Pages**, then **Import an existing Git repository**. Select GitHub and the repository.
+3. Configure the project with the settings below and select **Save and Deploy**.
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | Leave blank |
+| Build output directory | `public` |
+| Root directory | Leave blank to use the repository root |
+
+The game is already built. No environment variables, API keys or package installation are needed. After deployment, open the project's production URL, start a career, advance a quarter and reload to check **Continue**. A 404 at the home page usually means `public/index.html` is missing or the project is nested one folder too deep.
+
+[Cloudflare Pages setup guide](https://developers.cloudflare.com/pages/get-started/git-integration/) · [Build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/)
+
+## Move a career
+
+Save slots belong to the current browser profile and site address. The downloaded game, a preview URL, the production URL and a custom domain can have separate slots. Hosting the game does not sync careers across devices.
+
+In the old game, choose **Menu → Save & load → Export JSON**. On the new site, choose **Load game → Import JSON or HTML**, then select that backup or an exported playable HTML save. Keep a backup before changing domains or clearing site data. Keep personal save files out of the repository.
+
+## Edit and test
+
+Edit the files in `src/`. The HTML template, CSS and scripts are assembled into a single page so **Save playable HTML** can still create a standalone copy. The script order lives in `build.mjs`.
+
+| Area | Files under `src/` |
+| --- | --- |
+| City and world maps | `metro.js`, `traffic.js`, `atlas.js`, `geo.js`, `shell.js` |
+| Founder, menus and art | `setup.js`, `ui.js`, `dashboard.js`, `art.js`, `base.css`, `harbor.css` |
+| Industries, economy and turns | `catalog.js`, `engine.js`, `sim.js` |
+| Company operations | `companies.js`, `team.js`, `office.js`, `inventory.js`, `trade.js` |
+| Deals, policies and events | `finance.js`, `strategy.js`, `projects.js`, `society.js`, `world.js` |
+| Browser saves and portable copies | `storage.js` |
+
+Use a recent Node.js release for development. Run the following commands from the repository root.
+
+```sh
+node build.mjs
+node build.mjs --check
+node tests/run.mjs
+```
+
+The first command writes the release, the second checks that it matches the source, and the third runs the simulation and menu tests in memory. Review the map and animations in a browser after visual changes.
+
+With the blank build command, commit the updated `public/index.html` together with your source edits. To have Pages build from source on each push instead, set the build command to `node build.mjs` and keep the output directory set to `public`.
+
+## Credits
+
+The game uses [Inter](https://github.com/rsms/inter) under the [SIL Open Font License](src/assets/OFL.txt). World boundaries are adapted from Natural Earth via QGIS. City layouts and economic figures are simulated.
